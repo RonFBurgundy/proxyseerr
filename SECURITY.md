@@ -21,7 +21,7 @@ the same care as the servers behind it.
   dropped rather than passed to a server that trusts this proxy.
 - **Response headers are allowlisted too.** No `Set-Cookie`, auth challenges, or
   upstream server banners are relayed back.
-- **The forwarded path surface is narrow.** Only `/api/...` and `/ping` are
+- **The forwarded path surface is narrow.** Only `/api/...` and exactly `/ping` are
   forwarded. Traversal segments, backslashes and control characters are refused
   without contacting the upstream.
 - **Redirects are not followed**, so an upstream cannot steer the proxy at a
@@ -31,9 +31,13 @@ the same care as the servers behind it.
   reachability unless the caller is authenticated.
 - **Credentials are redacted from logs**, including any `apikey=` in a URL that
   appears inside an upstream exception message.
-- **Logs record every rejection**: unauthenticated requests, refused paths and
-  oversized bodies each produce a WARNING naming the method and path.
-- **Request bodies are capped** at `MAX_BODY_BYTES` (8 MB default).
+- **Logs record every rejection**: unauthenticated requests and refused paths
+  each produce a WARNING naming the method and path. (Oversized bodies are
+  refused by the server with a 413 before the app sees them, so they are not
+  logged.)
+- **Request bodies are capped** at `MAX_BODY_BYTES` (8 MB default). A body
+  declared larger is refused by the server while it reads the headers, before
+  authentication and before anything is buffered.
 - **The container runs as a non-root user (uid 1000).**
 
 ## Deployment guidance

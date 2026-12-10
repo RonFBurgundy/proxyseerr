@@ -14,9 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - id: py
+        # Test on the interpreter the image ships. Dependabot bumps the
+        # Dockerfile's base image, and nothing else would follow it here.
+        run: echo "version=$(sed -nE 's/^FROM python:([0-9.]+)-slim.*/\1/p' Dockerfile)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ steps.py.outputs.version }}
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q

@@ -53,7 +53,8 @@ def test_health_is_detailed_for_authenticated_callers(secured):
 
 @pytest.mark.parametrize(
     "path",
-    ["etc/passwd", "..", "api/../../etc/passwd", "api/v3/..", "config.xml", ".env", "initialize.js"],
+    ["etc/passwd", "..", "api/../../etc/passwd", "api/v3/..", "config.xml", ".env", "initialize.js",
+     "pingx", "ping/anything", "api"],
 )
 def test_paths_outside_the_api_are_refused(path):
     assert safe_path(path) is None

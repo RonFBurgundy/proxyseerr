@@ -80,7 +80,19 @@ def main() -> int:
     servers = []
     for config in settings.services:
         app = create_app(settings, config)
-        servers.append(create_server(app, host="0.0.0.0", port=config.port, threads=16))
+        servers.append(
+            create_server(
+                app,
+                host="0.0.0.0",
+                port=config.port,
+                threads=16,
+                # waitress buffers a whole body (to disk past 512 KB) before the
+                # app runs, so Flask's MAX_CONTENT_LENGTH alone would let an
+                # unauthenticated caller spool up to waitress's 1 GB default
+                # into the container. This refuses it while reading headers.
+                max_request_body_size=settings.max_body_bytes,
+            )
+        )
         logger.info(
             "%s proxy listening on 0.0.0.0:%s (anime ID offset %s)",
             config.kind.name,

@@ -7,6 +7,13 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
+# Apply Debian security updates at build time. The official python images are
+# rebuilt on their own schedule, sometimes weeks after a fix ships, so without
+# this the weekly rebuild can republish the same unpatched OS packages.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 

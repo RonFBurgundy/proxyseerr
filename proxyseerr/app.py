@@ -40,7 +40,8 @@ class LowercasePathMiddleware:
 # The only prefixes ever forwarded upstream. Seerr speaks nothing else, and a
 # narrow surface keeps the proxy from being a general-purpose tunnel into a
 # server that trusts it.
-ALLOWED_PREFIXES = ("/api/", "/ping")
+ALLOWED_PREFIXES = ("/api/",)
+ALLOWED_EXACT = ("/ping",)
 
 
 def safe_path(path: str) -> str | None:
@@ -50,7 +51,7 @@ def safe_path(path: str) -> str | None:
         return None
     if ".." in candidate.split("/"):
         return None
-    if not any(candidate == p or candidate.startswith(p) for p in ALLOWED_PREFIXES):
+    if candidate not in ALLOWED_EXACT and not candidate.startswith(ALLOWED_PREFIXES):
         return None
     return candidate
 

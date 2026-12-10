@@ -400,7 +400,7 @@ While running, these are logged:
 | A tag that could not be created on the target instance and was dropped | WARNING |
 | A title present on both instances | WARNING |
 | A request body that claimed to be JSON but was not | WARNING |
-| A rejected unauthenticated request, refused path, or oversized body | WARNING |
+| A rejected unauthenticated request or refused path | WARNING |
 | Any unhandled error, with traceback | ERROR |
 | Every failed request, one line: `POST /api/v3/series -> 400 via ANIME Sonarr in 42ms` | WARNING |
 | Every *successful* request, same format | only when `REQUEST_LOG=all` |
