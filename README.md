@@ -6,7 +6,10 @@ English library and a dedicated Anime library configured per the
 [TRaSH Guides](https://trash-guides.info/).
 
 > **Compatibility.** Built and verified against [Seerr](https://github.com/seerr-team/seerr)'s
-> current Sonarr/Radarr API client, talking to Sonarr and Radarr **v4**. Overseerr and Jellyseerr
+> current Sonarr/Radarr API client, talking to Sonarr **v4 and v5** and Radarr **v4 through v7**.
+> Sonarr 5 (a pre-release as of December 2026) still serves the `/api/v3` that Seerr and this proxy
+> speak, though it now marks it deprecated; a full request, add, monitor, search and delete cycle
+> was verified against Sonarr 5.0.0.3119 and Radarr 7.0.3. Overseerr and Jellyseerr
 > use closely related clients and may well work, but they are untested — if you try one, an issue
 > saying what happened is welcome.
 
